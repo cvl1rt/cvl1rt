@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess The Code</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #000, #1c1c1c);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .game-container {
+            position: relative;
+            background: #ffffffcc;
+            color: #000;
+            padding: 30px 20px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .game-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('codegrandma2.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .range {
+            margin-bottom: 15px;
+        }
+
+        .input-container input {
+            width: 60%;
+            padding: 10px;
+            font-size: 16px;
+            text-align: center;
+            border-radius: 8px;
+            border: 1px solid #000;
+        }
+
+        .number-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            justify-items: center;
+            margin-top: 15px;
+        }
+
+        .number-buttons button,
+        .action-buttons button {
+            padding: 12px 0;
+            width: 60px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .number-buttons button:hover,
+        .action-buttons button:hover {
+            transform: translateY(-2px);
+            background-color: #ddd;
+        }
+
+        /* 0 按鈕放中間 */
+        .number-buttons button.zero {
+            grid-column: 2;
+        }
+
+        .confirm {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .clear {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .reset {
+            background-color: #2196f3;
+            color: white;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 400px) {
+            .input-container input {
+                width: 80%;
+            }
+
+            .number-buttons button,
+            .action-buttons button {
+                width: 50px;
+                padding: 10px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="game-container">
+        <h1>猜數字</h1>
+        <h3 class="range">請輸入數字1~100</h3>
+
+        <div class="input-container">
+            <input type="text" class="input" readonly>
+        </div>
+
+        <div class="number-buttons">
+            <!-- 數字按鈕自動生成 -->
+        </div>
+
+        <div class="action-buttons">
+            <button class="confirm">Enter</button>
+            <button class="clear">Clear</button>
+            <button class="reset">Reset</button>
+        </div>
+    </div>
+
+    <script>
+        let min = 1, max = 100, random = 0;
+
+        const range = document.querySelector('.range');
+        const input = document.querySelector('.input');
+        const numberButtonsContainer = document.querySelector('.number-buttons');
+        const confirmBtn = document.querySelector('.confirm');
+        const clearBtn = document.querySelector('.clear');
+        const resetBtn = document.querySelector('.reset');
+
+        // 初始化遊戲
+        function startGame() {
+            min = 1;
+            max = 100;
+            random = Math.floor(Math.random() * 100) + 1;
+            input.value = '';
+            range.textContent = `請輸入數字 ${min}~${max}`;
+            console.log('答案:', random);
+        }
+
+        function updateRange(win = false) {
+            if (win) {
+                range.textContent = '正確!!!';
+            } else {
+                range.textContent = `輸入 ${min}~${max} 的整數`;
+            }
+        }
+
+        // 生成數字按鈕 1~9 + 0
+        function createNumberButtons() {
+            const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+            numbers.forEach(num => {
+                const btn = document.createElement('button');
+                btn.textContent = num;
+                btn.addEventListener('click', () => input.value += num);
+                numberButtonsContainer.appendChild(btn);
+            });
+
+            // 生成 0，放中間
+            const zeroBtn = document.createElement('button');
+            zeroBtn.textContent = 0;
+            zeroBtn.classList.add('zero');
+            zeroBtn.addEventListener('click', () => input.value += '0');
+            numberButtonsContainer.appendChild(zeroBtn);
+        }
+
+        // 按鈕事件
+        confirmBtn.addEventListener('click', () => {
+            const val = parseInt(input.value);
+            if (isNaN(val) || val < min || val > max) {
+                alert('不在範圍內');
+                return;
+            }
+            if (val > random) max = val - 1;
+            else if (val < random) min = val + 1;
+            else updateRange(true);
+
+            if (val !== random) updateRange(false);
+            input.value = '';
+        });
+
+        clearBtn.addEventListener('click', () => input.value = '');
+        resetBtn.addEventListener('click', startGame);
+
+        createNumberButtons();
+        startGame();
+    </script>
+</body>
+
+</html>

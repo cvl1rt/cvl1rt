@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collection</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #000000, #1c1c1c);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            margin: 40px 0 20px 0;
+        }
+
+        .group {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 20px;
+        }
+
+        .group a {
+            text-decoration: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .group a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(8px);
+        }
+
+        .background-image {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            opacity: 0.15;
+        }
+
+        .background-image img {
+            width: 250px;
+        }
+
+        @media (max-width: 600px) {
+            .group {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Collection</h1>
+
+    <div class="group">
+        <a href="./thecode/thecode.html">猜數字</a>
+        <a href="./marketingShare/marketingShare.html">MarketingShare</a>
+        <a href="./LOL/LOL.html">LOL英雄聯盟圖鑑</a>
+        <a href="./1A2B/1a2b.html">1A2B</a>
+        <a href="./1A2B/1a2b_Bootstrap.html">1A2B (Bootstrap)</a>
+        <a href="./Calendar/Calendar.html">Calendar</a>
+        <a href="./littlemary/littlemary.html">選貓咪</a>
+        <a href="./Map/Map.html">Map - Youbike</a>
+        <a href="./ToDoList/todolist.html">To Do List</a>
+    </div>
+
+    <div class="background-image">
+        <img src="codegrandma.jpg" alt="CodeGrandma">
+    </div>
+
+</body>
+
+</html>

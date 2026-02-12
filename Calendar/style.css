@@ -1,0 +1,92 @@
+.container {
+    max-width: 800px;
+    position: relative;
+    z-index: 2;
+    margin: auto;
+}
+
+.container h1 {
+    color: rgb(9, 10, 9);
+    margin: 25px;
+    text-align: center;
+    font-weight: 600;
+}
+
+#yearMonth {
+    color: #070b07;
+    font-weight: bold;
+    font-size: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn {
+    color: #090a0a;
+    font-weight: 600;
+}
+
+.btn:hover {
+    color: #5d5a5a;
+}
+
+.weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.weekdays > div {
+    color: #28213b;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.calendar > div {
+    min-width: 80px;
+    min-height: 80px;
+    border: 2px solid rgb(14, 15, 14);
+    background-color: #ffffff;
+    color: #09090a;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 5px;
+    box-sizing: border-box;
+}
+
+.current {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.current:hover {
+    background-color: #b7bdc646;
+    transform: scale(1.05);
+}
+
+.note {
+    color: #784259;
+    font-size: 0.75rem;
+    margin-top: 5px;
+    text-align: center;
+}
+
+.background-image {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    z-index: 1;
+    pointer-events: none; /* 不遮擋點擊 */
+}
+
+.background-image img {
+    width: 350px;
+}

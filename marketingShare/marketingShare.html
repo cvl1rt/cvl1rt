@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Share</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <style>
+        body {
+            padding: 50px 0;
+            background-color: #f8f9fa;
+        }
+
+        #container {
+            width: 80%;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        canvas {
+            display: block;
+            margin: 0 auto 30px auto;
+            max-width: 600px;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="mkShare"></canvas>
+    <div id="container">
+        <table class="table table-bordered table-striped"></table>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"
+        integrity="sha512-d9xgZrVZpmmQlfonhQUvTR7lMPtO7NkZMkA0ABN3PHCbKA5nqylQ/yWlFAyY6hYgdF1Qh6nYiuADWwKB4C2WSw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script>
+        // --- 資料 ---
+        const marketingShare = {
+            version: "v1.0",
+            publish: "2021/12/31",
+            titles: ["排名", "公司", "國別", "市佔率"],
+            data: [
+                { Rank: 1, Name: "台積電", Country: "台灣", Ratio: 53.1 },
+                { Rank: 2, Name: "三星電子", Country: "韓國", Ratio: 17.3 },
+                { Rank: 3, Name: "聯電", Country: "台灣", Ratio: 7.2 },
+                { Rank: 4, Name: "格羅方德", Country: "美國", Ratio: 6.1 },
+                { Rank: 5, Name: "中芯國際", Country: "中國", Ratio: 5.3 },
+                { Rank: 6, Name: "華虹半導體", Country: "中國", Ratio: 2.6 },
+                { Rank: 7, Name: "力積電", Country: "台灣", Ratio: 1.8 },
+                { Rank: 8, Name: "世界先進", Country: "台灣", Ratio: 1.4 },
+                { Rank: 9, Name: "高塔半導體", Country: "以色列", Ratio: 1.4 },
+                { Rank: 10, Name: "東部高科", Country: "韓國", Ratio: 1 }
+            ]
+        };
+
+        // --- DOM 元素 ---
+        const table = document.querySelector('table');
+        const ctx = document.getElementById('mkShare');
+
+        // --- 建立表格 ---
+        function buildTable(dataObj) {
+            table.innerHTML = ""; // 清空表格
+
+            // 建立表頭
+            const thead = document.createElement('thead');
+            thead.classList.add('table-dark');
+            const trHead = document.createElement('tr');
+            dataObj.titles.forEach(title => {
+                const th = document.createElement('th');
+                th.textContent = title;
+                trHead.appendChild(th);
+            });
+            thead.appendChild(trHead);
+            table.appendChild(thead);
+
+            // 建立表身
+            const tbody = document.createElement('tbody');
+            dataObj.data.forEach(item => {
+                const tr = document.createElement('tr');
+                Object.values(item).forEach(val => {
+                    const td = document.createElement('td');
+                    td.textContent = val;
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+        }
+
+        // --- 繪製圓餅圖 ---
+        function drawPieChart(dataObj) {
+            const companies = dataObj.data.map(item => item.Name);
+            const ratios = dataObj.data.map(item => item.Ratio);
+
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: companies,
+                    datasets: [{
+                        data: ratios,
+                        backgroundColor: [
+                            'rgb(255, 99, 132)',
+                            'rgb(255, 75, 50)',
+                            'rgb(255, 205, 86)',
+                            'rgb(75, 192, 192)',
+                            'rgb(54, 162, 235)',
+                            'rgb(153, 102, 255)',
+                            'rgb(201, 203, 207)',
+                            'rgb(255, 138, 64)',
+                            'rgb(142, 65, 64)',
+                            'rgb(59, 72, 64)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    title: {
+                        display: true,
+                        text: '2021年全球晶圓代工市佔率%',
+                        fontSize: 20
+                    },
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            fontColor: '#000'
+                        }
+                    },
+                    tooltips: {
+                        mode: 'point',
+                        intersect: true
+                    }
+                }
+            });
+        }
+
+        // --- 初始化 ---
+        window.onload = function () {
+            buildTable(marketingShare);
+            drawPieChart(marketingShare);
+        };
+    </script>
+</body>
+
+</html>
